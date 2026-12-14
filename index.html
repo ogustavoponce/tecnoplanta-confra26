@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Os Melhores do Ano</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="aviso-demo" class="aviso-demo" hidden>Modo demonstração: os votos não são salvos. Códigos de teste: DEMO01 a DEMO05.</div>
+
+  <main class="pagina">
+    <!-- Formulário -->
+    <form id="formulario" novalidate>
+      <header class="topo">
+        <h1 class="titulo-site"></h1>
+        <p>Votação anônima da confra. Escolha uma pessoa em cada pergunta.<br>
+           Ninguém fica sabendo em quem você votou. Cada código vale um voto.</p>
+      </header>
+
+      <div class="pergunta" id="bloco-codigo">
+        <label for="codigo" class="enunciado">Seu código <span class="obrigatorio">*</span></label>
+        <input id="codigo" class="campo campo-codigo" maxlength="7" placeholder="ABC-123"
+               autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <p class="erro" id="erro-codigo" role="alert"></p>
+      </div>
+
+      <div id="lista-perguntas"></div>
+
+      <div class="rodape-form">
+        <p class="erro" id="erro-envio" role="alert"></p>
+        <button type="submit" class="botao" id="btn-enviar">Enviar</button>
+      </div>
+    </form>
+
+    <!-- Depois de votar -->
+    <section id="tela-obrigado" class="mensagem" hidden>
+      <h1>Voto registrado</h1>
+      <p>Obrigado por participar. O resultado sai na confra.</p>
+    </section>
+
+    <!-- Votação fechada -->
+    <section id="tela-encerrada" class="mensagem" hidden>
+      <h1>Votação encerrada</h1>
+      <p>O resultado sai na confra.</p>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/categorias.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/votar.js"></script>
+</body>
+</html>

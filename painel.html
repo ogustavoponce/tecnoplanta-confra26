@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel — Os Melhores do Ano</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="aviso-demo" class="aviso-demo" hidden>Modo demonstração: a senha é "demo".</div>
+
+  <!-- Login -->
+  <main id="tela-login" class="pagina estreita">
+    <form id="form-login" novalidate>
+      <header class="topo">
+        <h1 class="titulo-site"></h1>
+        <p>Painel da supervisão</p>
+      </header>
+      <div class="pergunta">
+        <label for="senha" class="enunciado">Senha</label>
+        <input id="senha" type="password" class="campo" autocomplete="current-password">
+        <p id="erro-login" class="erro visivel" role="alert"></p>
+      </div>
+      <div class="rodape-form">
+        <button type="submit" class="botao" id="btn-entrar">Entrar</button>
+      </div>
+    </form>
+  </main>
+
+  <!-- Painel -->
+  <main id="tela-painel" class="pagina larga nao-imprimir" hidden>
+    <header class="painel-topo">
+      <h1 class="titulo-site"></h1>
+      <div class="painel-acoes">
+        <button class="botao-sec" id="btn-atualizar">Atualizar</button>
+        <button class="botao-sec" id="btn-codigos">Imprimir códigos</button>
+        <button class="botao" id="btn-pdf">Gerar PDF</button>
+      </div>
+    </header>
+
+    <dl class="numeros">
+      <div><dt>Votos</dt><dd id="st-votos">–</dd></div>
+      <div><dt>Códigos</dt><dd id="st-codigos">–</dd></div>
+      <div><dt>Participação</dt><dd id="st-part">–</dd></div>
+      <div><dt>Status</dt><dd><span id="st-status">–</span> <button class="link" id="btn-status"></button></dd></div>
+    </dl>
+
+    <p id="aviso-categorias" class="aviso" hidden></p>
+    <p class="atualizado" id="hora-atualizacao"></p>
+
+    <section id="grade-resultados" class="grade-resultados"></section>
+  </main>
+
+  <div id="relatorio" class="so-imprimir"></div>
+  <div id="folha-codigos" class="so-imprimir"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/categorias.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/painel.js"></script>
+</body>
+</html>
