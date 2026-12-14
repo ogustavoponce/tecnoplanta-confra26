@@ -14,12 +14,15 @@
   </nav>
 
   <main class="pagina">
+    <section id="tela-carregando" class="mensagem">
+      <p id="msg-carregando">Carregando perguntas…</p>
+    </section>
+
     <!-- Formulário -->
-    <form id="formulario" novalidate>
+    <form id="formulario" novalidate hidden>
       <header class="topo">
-        <h1 class="titulo-site"></h1>
-        <p>Votação anônima da confra. Escolha uma pessoa em cada pergunta.<br>
-           Ninguém fica sabendo em quem você votou. Cada código vale um voto.</p>
+        <h1 id="titulo-form"></h1>
+        <p id="descricao-form"></p>
       </header>
 
       <div class="pergunta" id="bloco-codigo">
@@ -37,13 +40,11 @@
       </div>
     </form>
 
-    <!-- Depois de votar -->
     <section id="tela-obrigado" class="mensagem" hidden>
       <h1>Voto registrado</h1>
       <p>Obrigado por participar. O resultado sai na confra.</p>
     </section>
 
-    <!-- Votação fechada -->
     <section id="tela-encerrada" class="mensagem" hidden>
       <h1>Votação encerrada</h1>
       <p>O resultado sai na confra.</p>
@@ -56,7 +57,6 @@
   </footer>
 
   <script src="js/config.js"></script>
-  <script src="js/categorias.js"></script>
   <script src="js/api.js"></script>
   <script src="js/votar.js"></script>
 </body>

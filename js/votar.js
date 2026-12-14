@@ -1,35 +1,53 @@
 (function () {
   const $ = id => document.getElementById(id);
   const CHAVE_VOTOU = 'mda_votou_' + CONFIG.ANO;
+  let perguntas = [];
   const escolhas = {};
 
-  document.querySelectorAll('.titulo-site').forEach(e => (e.textContent = CONFIG.TITULO + ' ' + CONFIG.ANO));
   document.querySelectorAll('.ano').forEach(e => (e.textContent = CONFIG.ANO));
 
+  const TELAS = ['tela-carregando', 'formulario', 'tela-obrigado', 'tela-encerrada'];
   function mostrar(id) {
-    $('formulario').hidden = true;
-    $(id).hidden = false;
+    TELAS.forEach(t => ($(t).hidden = t !== id));
     window.scrollTo(0, 0);
   }
 
-  let jaVotou = false;
-  try { jaVotou = localStorage.getItem(CHAVE_VOTOU) === '1'; } catch (_) {}
-  if (jaVotou) mostrar('tela-obrigado');
-  API.chamar('status').then(r => { if (!r.aberta && !jaVotou) mostrar('tela-encerrada'); }).catch(() => {});
+  let rodada = '';
+  carregar();
 
-  // ----- perguntas -----
-  const lista = $('lista-perguntas');
-  CATEGORIAS.forEach((cat, i) => {
-    const bloco = el('fieldset', { class: 'pergunta', id: 'p' + i },
-      el('legend', { class: 'enunciado' }, (i + 1) + '. ' + cat.titulo + ' ', el('span', { class: 'obrigatorio' }, '*')),
-      el('div', { class: 'opcoes' + (cat.opcoes.length > 8 ? ' muitas' : '') }, cat.opcoes.map(nome =>
-        el('label', { class: 'opcao' },
-          el('input', { type: 'radio', name: 'p' + i, value: nome,
-            onchange: () => { escolhas[cat.titulo] = nome; bloco.classList.remove('com-erro'); } }),
-          el('span', {}, nome)))),
-      el('p', { class: 'erro' }, 'Escolha uma opção.'));
-    lista.append(bloco);
-  });
+  async function carregar() {
+    try {
+      const r = await API.chamar('formulario');
+      document.title = r.titulo;
+      $('titulo-form').textContent = r.titulo;
+      $('descricao-form').textContent = r.descricao;
+      rodada = String(r.rodada);
+      let jaVotou = false;
+      try { jaVotou = localStorage.getItem(CHAVE_VOTOU) === rodada; } catch (_) {}
+      if (jaVotou) { mostrar('tela-obrigado'); return; }
+      if (!r.aberta) { mostrar('tela-encerrada'); return; }
+      perguntas = r.perguntas;
+      montar();
+      mostrar('formulario');
+    } catch (err) {
+      $('msg-carregando').textContent = err.message;
+      $('msg-carregando').className = 'erro-grande';
+    }
+  }
+
+  function montar() {
+    $('lista-perguntas').replaceChildren(...perguntas.map((p, i) => {
+      const bloco = el('fieldset', { class: 'pergunta', id: 'p' + i },
+        el('legend', { class: 'enunciado' }, (i + 1) + '. ' + p.titulo + ' ', el('span', { class: 'obrigatorio' }, '*')),
+        el('div', { class: 'opcoes' + (p.opcoes.length > 8 ? ' muitas' : '') }, p.opcoes.map(nome =>
+          el('label', { class: 'opcao' },
+            el('input', { type: 'radio', name: 'p' + i, value: nome,
+              onchange: () => { escolhas[p.id] = nome; bloco.classList.remove('com-erro'); } }),
+            el('span', {}, nome)))),
+        el('p', { class: 'erro' }, 'Escolha uma opção.'));
+      return bloco;
+    }));
+  }
 
   // ----- código -----
   const codigo = () => $('codigo').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -54,8 +72,8 @@
     let primeiro = null;
 
     if (codigo().length !== 6) { erroCodigo('Digite o código de 6 caracteres.'); primeiro = $('bloco-codigo'); }
-    CATEGORIAS.forEach((c, i) => {
-      if (!escolhas[c.titulo]) { $('p' + i).classList.add('com-erro'); primeiro = primeiro || $('p' + i); }
+    perguntas.forEach((p, i) => {
+      if (!escolhas[p.id]) { $('p' + i).classList.add('com-erro'); primeiro = primeiro || $('p' + i); }
     });
     if (primeiro) {
       $('erro-envio').textContent = 'Faltam respostas. Confira as perguntas marcadas.';
@@ -68,7 +86,7 @@
     btn.disabled = true; btn.textContent = 'Enviando…';
     try {
       await API.chamar('votar', { codigo: codigo(), votos: escolhas });
-      try { localStorage.setItem(CHAVE_VOTOU, '1'); } catch (_) {}
+      try { localStorage.setItem(CHAVE_VOTOU, rodada); } catch (_) {}
       mostrar('tela-obrigado');
     } catch (err) {
       if (/código/i.test(err.message)) {

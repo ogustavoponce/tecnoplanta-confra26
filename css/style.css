@@ -133,6 +133,83 @@ legend.enunciado { float: left; width: 100%; }
   .painel-acoes button { flex: 1; }
 }
 
+
+/* ---------- Abas e blocos do painel ---------- */
+.abas { display: flex; gap: 4px; border-bottom: 1px solid var(--linha); margin: 24px 0 0; overflow-x: auto; }
+.abas button {
+  background: none; border: 0; border-bottom: 2px solid transparent; padding: 10px 14px; margin-bottom: -1px;
+  color: var(--suave); font-weight: 500; cursor: pointer; white-space: nowrap;
+}
+.abas button:hover { color: var(--texto); }
+.abas button.ativa { color: var(--verde); border-bottom-color: var(--verde); font-weight: 600; }
+.aba { padding-top: 8px; }
+.linha-acoes { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin: 4px 0 20px; }
+.linha-acoes .atualizado { margin: 0; }
+.numeros { margin-top: 12px; }
+
+.bloco { padding: 24px 0; border-bottom: 1px solid var(--linha); }
+.bloco h2 { font-size: 17px; margin-bottom: 6px; }
+.suave { color: var(--suave); margin: 0 0 12px; }
+.pequeno { font-size: 13px; margin: 10px 0 0; }
+textarea.campo { resize: vertical; font-family: inherit; line-height: 1.5; }
+.erro-grande { color: var(--erro); }
+
+.lista-codigos { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip-codigo { font-size: 14px; font-weight: 600; letter-spacing: .06em; padding: 6px 10px; border-radius: 6px; background: var(--verde-claro); color: var(--verde); }
+.chip-codigo.usado { background: #f2f2f2; color: #aaa; text-decoration: line-through; font-weight: 400; }
+
+.form-senha { display: flex; flex-wrap: wrap; gap: 8px; max-width: 640px; }
+.form-senha .campo { flex: 1 1 200px; }
+
+.perigo h2 { color: var(--erro); }
+.lista-perigo { list-style: none; padding: 0; margin: 8px 0 0; border: 1px solid #f1d4d2; border-radius: 10px; }
+.lista-perigo li { display: flex; gap: 16px; justify-content: space-between; align-items: center; padding: 14px 16px; }
+.lista-perigo li + li { border-top: 1px solid #f1d4d2; }
+.lista-perigo p { margin: 2px 0 0; color: var(--suave); font-size: 14px; }
+.botao-perigo {
+  flex: none; background: #fff; color: var(--erro); border: 1px solid #e5b4b1; border-radius: 8px;
+  padding: 9px 14px; font-weight: 600; cursor: pointer;
+}
+.botao-perigo:hover { background: #fdf3f2; }
+
+/* ---------- Editor de perguntas ---------- */
+.ed-cabecalho { padding: 20px 0 24px; border-bottom: 1px solid var(--linha); max-width: 760px; }
+#ed-lista { max-width: 760px; }
+.ed-item { padding: 20px 0; border-bottom: 1px solid var(--linha); }
+.ed-item-topo { display: flex; gap: 10px; align-items: center; }
+.ed-num { flex: none; width: 26px; color: var(--suave); font-weight: 600; text-align: right; }
+.ed-item-topo .campo { font-weight: 600; }
+.ed-botoes { display: flex; gap: 4px; flex: none; }
+.icone {
+  width: 36px; height: 36px; border-radius: 8px; border: 1px solid #dcdcdc; background: #fff;
+  cursor: pointer; font-size: 15px; line-height: 1; color: var(--suave);
+}
+.icone:hover:not(:disabled) { background: #f6f6f6; color: var(--texto); }
+.icone:disabled { opacity: .35; cursor: default; }
+.perigo-texto:hover:not(:disabled) { color: var(--erro); border-color: #e5b4b1; }
+.ed-rotulo { display: block; margin: 12px 0 6px 36px; font-size: 13px; color: var(--suave); }
+.ed-contador { float: right; }
+.ed-item textarea { margin-left: 36px; width: calc(100% - 36px); }
+.ed-aviso { margin: 6px 0 0 36px; font-size: 13px; color: #9a6b00; }
+.ed-add { margin: 20px 0 0 36px; }
+.barra-salvar {
+  position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
+  margin-top: 28px; padding: 14px 0; background: rgba(255, 255, 255, .96); border-top: 1px solid var(--linha);
+}
+#ed-status { color: var(--suave); font-size: 14px; }
+#ed-status.pendente { color: #9a6b00; font-weight: 600; }
+a.botao-sec { text-decoration: none; color: var(--texto); display: inline-flex; align-items: center; }
+
+@media (max-width: 640px) {
+  .lista-perigo li { flex-direction: column; align-items: stretch; }
+  .ed-num { display: none; }
+  .ed-rotulo, .ed-aviso, .ed-add { margin-left: 0; }
+  .ed-item textarea { margin-left: 0; width: 100%; }
+  .ed-item-topo { flex-wrap: wrap; }
+  .ed-item-topo .campo { flex: 1 1 100%; order: 2; }
+  .ed-botoes { order: 1; margin-left: auto; }
+}
+
 /* ---------- Impressão / PDF ---------- */
 @media print {
   @page { size: A4; margin: 16mm; }

@@ -1,7 +1,7 @@
 // Comunicação com o Apps Script
 const API = {
   async chamar(acao, dados = {}) {
-    if (!CONFIG.API_URL) throw new Error('Site ainda não configurado: cole a URL do Apps Script em js/config.js.');
+    if (!CONFIG.API_URL) throw new Error('O site ainda não está ligado ao Google. Siga os passos 1 e 2 do LEIA-ME e cole a URL do Apps Script em js/config.js.');
     let resp;
     try {
       // corpo em texto simples: evita bloqueio de CORS no Apps Script

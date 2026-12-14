@@ -13,8 +13,8 @@
   <main id="tela-login" class="pagina estreita">
     <form id="form-login" novalidate>
       <header class="topo">
-        <h1 class="titulo-site"></h1>
-        <p>Painel da supervisão</p>
+        <h1>Painel da supervisão</h1>
+        <p>Entre com seu usuário e senha.</p>
       </header>
       <div class="pergunta">
         <label for="usuario" class="enunciado">Usuário</label>
@@ -33,38 +33,124 @@
   <!-- Painel -->
   <main id="tela-painel" class="pagina larga nao-imprimir" hidden>
     <header class="painel-topo">
-      <h1 class="titulo-site"></h1>
+      <h1 id="titulo-painel"></h1>
       <div class="painel-acoes">
-        <button class="botao-sec" id="btn-atualizar">Atualizar</button>
-        <button class="botao" id="btn-pdf">Gerar PDF</button>
+        <a href="index.html" class="botao-sec" target="_blank" rel="noopener">Ver formulário</a>
         <button class="botao-sec" id="btn-sair">Sair</button>
       </div>
     </header>
 
-    <dl class="numeros">
-      <div><dt>Votos</dt><dd id="st-votos">–</dd></div>
-      <div><dt>Códigos</dt><dd id="st-codigos">–</dd></div>
-      <div><dt>Participação</dt><dd id="st-part">–</dd></div>
-      <div><dt>Status</dt><dd><span id="st-status">–</span> <button class="link" id="btn-status"></button></dd></div>
-    </dl>
+    <nav class="abas" role="tablist">
+      <button role="tab" data-aba="resultados" class="ativa">Resultados</button>
+      <button role="tab" data-aba="perguntas">Perguntas</button>
+      <button role="tab" data-aba="codigos">Códigos</button>
+      <button role="tab" data-aba="config">Configurações</button>
+    </nav>
 
-    <section class="codigos">
-      <div>
-        <h2>Códigos de votação</h2>
-        <p id="info-codigos">Gere um código por pessoa e imprima para recortar.</p>
+    <!-- ===== Resultados ===== -->
+    <section id="aba-resultados" class="aba">
+      <dl class="numeros">
+        <div><dt>Votos</dt><dd id="st-votos">–</dd></div>
+        <div><dt>Códigos</dt><dd id="st-codigos">–</dd></div>
+        <div><dt>Participação</dt><dd id="st-part">–</dd></div>
+        <div><dt>Votação</dt><dd><span id="st-status">–</span> <button class="link" id="btn-status"></button></dd></div>
+      </dl>
+      <div class="linha-acoes">
+        <p class="atualizado" id="hora-atualizacao"></p>
+        <div class="painel-acoes">
+          <button class="botao-sec" id="btn-atualizar">Atualizar</button>
+          <button class="botao" id="btn-pdf">Gerar PDF</button>
+        </div>
       </div>
-      <form id="form-codigos" class="codigos-acoes" novalidate>
-        <label for="qtd-codigos" class="sr">Quantidade</label>
-        <input id="qtd-codigos" type="number" class="campo campo-qtd" min="1" max="200" value="25" inputmode="numeric">
-        <button type="submit" class="botao-sec" id="btn-gerar">Gerar códigos</button>
-        <button type="button" class="botao-sec" id="btn-codigos">Imprimir códigos</button>
-      </form>
+      <p id="aviso-sem-opcoes" class="aviso" hidden></p>
+      <section id="grade-resultados" class="grade-resultados"></section>
     </section>
 
-    <p id="aviso-categorias" class="aviso" hidden></p>
-    <p class="atualizado" id="hora-atualizacao"></p>
+    <!-- ===== Perguntas ===== -->
+    <section id="aba-perguntas" class="aba" hidden>
+      <p id="aviso-editar" class="aviso" hidden></p>
 
-    <section id="grade-resultados" class="grade-resultados"></section>
+      <div class="ed-cabecalho">
+        <label class="enunciado" for="ed-titulo">Título do formulário</label>
+        <input id="ed-titulo" class="campo" maxlength="120">
+        <label class="enunciado espaco-cima" for="ed-descricao">Texto de abertura</label>
+        <textarea id="ed-descricao" class="campo" rows="3" maxlength="1000"></textarea>
+      </div>
+
+      <div id="ed-lista"></div>
+      <button type="button" class="botao-sec ed-add" id="ed-add">+ Adicionar pergunta</button>
+
+      <div class="barra-salvar">
+        <span id="ed-status">Nenhuma alteração</span>
+        <div class="painel-acoes">
+          <button type="button" class="botao-sec" id="ed-descartar">Descartar</button>
+          <button type="button" class="botao" id="ed-salvar">Salvar alterações</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Códigos ===== -->
+    <section id="aba-codigos" class="aba" hidden>
+      <div class="bloco">
+        <h2>Gerar códigos</h2>
+        <p id="info-codigos" class="suave"></p>
+        <form id="form-codigos" class="codigos-acoes" novalidate>
+          <label for="qtd-codigos" class="sr">Quantidade</label>
+          <input id="qtd-codigos" type="number" class="campo campo-qtd" min="1" max="300" value="25" inputmode="numeric">
+          <button type="submit" class="botao" id="btn-gerar">Gerar códigos</button>
+          <button type="button" class="botao-sec" id="btn-codigos">Imprimir códigos livres</button>
+        </form>
+        <p class="suave pequeno">Um código por pessoa. Os novos são somados aos que já existem.</p>
+      </div>
+      <div class="bloco">
+        <h2>Lista de códigos</h2>
+        <div id="lista-codigos" class="lista-codigos"></div>
+      </div>
+    </section>
+
+    <!-- ===== Configurações ===== -->
+    <section id="aba-config" class="aba" hidden>
+      <div class="bloco">
+        <h2>Votação</h2>
+        <p class="suave">Status atual: <strong id="cfg-status">–</strong></p>
+        <button class="botao-sec" id="cfg-btn-status"></button>
+      </div>
+
+      <div class="bloco">
+        <h2>Trocar senha</h2>
+        <form id="form-senha" class="form-senha" novalidate>
+          <input id="nova-senha" type="password" class="campo" placeholder="Nova senha (mín. 6)" autocomplete="new-password">
+          <input id="nova-senha2" type="password" class="campo" placeholder="Repita a nova senha" autocomplete="new-password">
+          <button type="submit" class="botao-sec">Trocar senha</button>
+        </form>
+      </div>
+
+      <div class="bloco perigo">
+        <h2>Apagar e recomeçar</h2>
+        <ul class="lista-perigo">
+          <li>
+            <div><strong>Apagar todas as respostas</strong>
+              <p>Zera os votos. Os códigos voltam a valer, e quem já votou pode votar de novo.</p></div>
+            <button class="botao-perigo" data-perigo="apagarRespostas">Apagar respostas</button>
+          </li>
+          <li>
+            <div><strong>Apagar todos os códigos</strong>
+              <p>Remove os códigos (usados e livres). Os votos já feitos continuam.</p></div>
+            <button class="botao-perigo" data-perigo="apagarCodigos">Apagar códigos</button>
+          </li>
+          <li>
+            <div><strong>Recomeçar do zero</strong>
+              <p>Apaga respostas e códigos e reabre a votação. As perguntas continuam.</p></div>
+            <button class="botao-perigo" data-perigo="recomecar">Recomeçar</button>
+          </li>
+          <li>
+            <div><strong>Restaurar perguntas originais</strong>
+              <p>Volta as 22 perguntas do início, desfazendo as edições.</p></div>
+            <button class="botao-perigo" data-perigo="restaurarPerguntas">Restaurar perguntas</button>
+          </li>
+        </ul>
+      </div>
+    </section>
   </main>
 
   <footer class="rodape nao-imprimir">
@@ -76,7 +162,6 @@
   <div id="folha-codigos" class="so-imprimir"></div>
 
   <script src="js/config.js"></script>
-  <script src="js/categorias.js"></script>
   <script src="js/api.js"></script>
   <script src="js/painel.js"></script>
 </body>
