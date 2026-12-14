@@ -3,8 +3,10 @@
   --texto: #1a1a1a;
   --suave: #6b6b6b;
   --linha: #e7e7e7;
-  --fundo-sel: #f4f4f4;
-  --destaque: #1a1a1a;
+  --fundo-sel: var(--verde-claro);
+  --verde: #1e7b3c;        /* cor da marca — troque aqui se quiser outro tom */
+  --verde-claro: #eef6f0;
+  --destaque: var(--verde);
   --erro: #c4312b;
 }
 
@@ -22,15 +24,19 @@ h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -0.01em; }
 button, input { font: inherit; color: inherit; }
 [hidden] { display: none !important; }
 
-.aviso-demo { background: #fff8e1; color: #7a5b00; font-size: 13px; text-align: center; padding: 8px 16px; }
+.barra-topo { max-width: 600px; margin: 0 auto; padding: 16px 20px 0; display: flex; justify-content: flex-end; }
+.botao-mini { padding: 7px 14px; font-size: 14px; text-decoration: none; color: var(--verde); border-color: var(--verde); }
+.botao-mini:hover { background: var(--verde-claro); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.espaco-cima { margin-top: 18px; }
 
-.pagina { max-width: 600px; margin: 0 auto; padding: 48px 20px 80px; }
-.pagina.estreita { max-width: 400px; padding-top: 96px; }
-.pagina.larga { max-width: 1100px; }
+.pagina { max-width: 600px; margin: 0 auto; padding: 24px 20px 48px; }
+.pagina.estreita { max-width: 400px; padding-top: 80px; }
+.pagina.larga { max-width: 1100px; padding-top: 40px; }
 
 /* ---------- Formulário ---------- */
 .topo { padding-bottom: 28px; border-bottom: 1px solid var(--linha); }
-.topo h1 { font-size: 28px; }
+.topo h1 { font-size: 28px; color: var(--verde); }
 .topo p { margin: 8px 0 0; color: var(--suave); }
 
 .pergunta { border: 0; margin: 0; padding: 28px 0; border-bottom: 1px solid var(--linha); min-width: 0; }
@@ -43,7 +49,7 @@ legend.enunciado { float: left; width: 100%; }
   width: 100%; padding: 12px 14px; border: 1px solid #cfcfcf; border-radius: 8px;
   background: #fff; outline: none; transition: border-color .15s, box-shadow .15s;
 }
-.campo:focus { border-color: var(--destaque); box-shadow: 0 0 0 3px rgba(0, 0, 0, .06); }
+.campo:focus { border-color: var(--verde); box-shadow: 0 0 0 3px rgba(30, 123, 60, .12); }
 .campo-codigo { max-width: 200px; font-size: 18px; letter-spacing: .12em; text-transform: uppercase; }
 
 .opcoes { display: grid; gap: 2px; }
@@ -74,6 +80,7 @@ legend.enunciado { float: left; width: 100%; }
 .botao-sec:hover { background: #fafafa; }
 .rodape-form .botao { min-width: 140px; }
 #form-login .botao { width: 100%; }
+.link-voltar { display: block; text-align: center; margin-top: 16px; font-size: 14px; color: var(--suave); }
 
 .mensagem { padding-top: 80px; text-align: center; }
 .mensagem h1 { font-size: 28px; }
@@ -81,7 +88,7 @@ legend.enunciado { float: left; width: 100%; }
 
 /* ---------- Painel ---------- */
 .painel-topo { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
-.painel-topo h1 { font-size: 26px; }
+.painel-topo h1 { font-size: 26px; color: var(--verde); }
 .painel-acoes { display: flex; flex-wrap: wrap; gap: 8px; }
 
 .numeros {
@@ -93,6 +100,11 @@ legend.enunciado { float: left; width: 100%; }
 .numeros dd span { font-size: 18px; }
 .link { background: none; border: 0; padding: 0; font-size: 14px; color: var(--suave); text-decoration: underline; cursor: pointer; }
 
+.codigos { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--linha); margin-bottom: 20px; }
+.codigos h2 { font-size: 16px; }
+.codigos p { margin: 2px 0 0; color: var(--suave); font-size: 14px; }
+.codigos-acoes { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.campo-qtd { width: 84px; padding: 10px 12px; text-align: center; }
 .aviso { background: #fff8e1; color: #7a5b00; font-size: 14px; padding: 10px 14px; border-radius: 8px; }
 .atualizado { color: var(--suave); font-size: 13px; margin: 8px 0 24px; }
 
@@ -109,6 +121,9 @@ legend.enunciado { float: left; width: 100%; }
 .lider .res-barra { background: var(--destaque); }
 .lider .res-linha span:first-child { font-weight: 600; }
 
+.rodape { text-align: center; font-size: 12.5px; color: #8a8a8a; line-height: 1.6; padding: 24px 20px 32px; border-top: 1px solid var(--linha); max-width: 600px; margin: 0 auto; }
+.pagina.larga ~ .rodape { max-width: 1100px; }
+
 .so-imprimir { display: none; }
 
 @media (max-width: 640px) {
@@ -121,14 +136,15 @@ legend.enunciado { float: left; width: 100%; }
 /* ---------- Impressão / PDF ---------- */
 @media print {
   @page { size: A4; margin: 16mm; }
-  .nao-imprimir, .aviso-demo, #tela-login { display: none !important; }
+  .nao-imprimir, .barra-topo, #tela-login { display: none !important; }
   body.imprimindo-relatorio #relatorio { display: block; }
   body.imprimindo-codigos #folha-codigos { display: block; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 
 .rel-capa { break-after: page; page-break-after: always; }
-.rel-capa h1 { font-size: 24pt; }
+.rel-capa h1 { font-size: 24pt; color: #1e7b3c; }
+.rel-rodape { margin-top: 24px; font-size: 8pt; color: #999; text-align: center; }
 .rel-sub { color: #777; margin: 4px 0 24px; font-size: 10pt; }
 .rel-capa h2, .rel-detalhe h2 { font-size: 13pt; margin: 0 0 10px; }
 .rel-vencedores { width: 100%; border-collapse: collapse; font-size: 10.5pt; }
@@ -144,12 +160,12 @@ legend.enunciado { float: left; width: 100%; }
 .rel-bloco li.lider { font-weight: 600; color: #111; }
 .rel-li-barra { height: 4px; background: #eee; border-radius: 4px; overflow: hidden; display: block; }
 .rel-li-barra i { display: block; height: 100%; background: #bbb; }
-.lider .rel-li-barra i { background: #111; }
+.lider .rel-li-barra i { background: #1e7b3c; }
 .rel-li-n { text-align: right; font-variant-numeric: tabular-nums; }
 
 .cod-instrucao { font-size: 10pt; color: #555; margin: 0 0 10px; }
 .cod-grade { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px dashed #aaa; border-left: 1px dashed #aaa; }
 .cod-papel { border-right: 1px dashed #aaa; border-bottom: 1px dashed #aaa; padding: 14px 8px; text-align: center; break-inside: avoid; }
-.cod-tit { font-size: 8pt; color: #777; }
+.cod-tit { font-size: 8pt; color: #1e7b3c; font-weight: 600; }
 .cod-cod { font-size: 18pt; font-weight: 600; letter-spacing: .1em; margin: 4px 0; }
 .cod-url { font-size: 7pt; color: #888; word-break: break-all; }

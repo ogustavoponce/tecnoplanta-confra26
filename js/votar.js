@@ -4,7 +4,7 @@
   const escolhas = {};
 
   document.querySelectorAll('.titulo-site').forEach(e => (e.textContent = CONFIG.TITULO + ' ' + CONFIG.ANO));
-  if (API.demo) $('aviso-demo').hidden = false;
+  document.querySelectorAll('.ano').forEach(e => (e.textContent = CONFIG.ANO));
 
   function mostrar(id) {
     $('formulario').hidden = true;
