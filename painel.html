@@ -21,8 +21,15 @@
         <input id="usuario" class="campo" autocomplete="username" autocapitalize="none" spellcheck="false">
         <label for="senha" class="enunciado espaco-cima">Senha</label>
         <input id="senha" type="password" class="campo" autocomplete="current-password">
-        <p id="erro-login" class="erro visivel" role="alert"></p>
       </div>
+      <div class="pergunta" id="bloco-conexao" hidden>
+        <p class="suave pequeno-topo">Primeiro acesso neste aparelho: ligue o painel ao GitHub (passo a passo no LEIA-ME).</p>
+        <label for="repo" class="enunciado">Repositório dos dados</label>
+        <input id="repo" class="campo" placeholder="seu-usuario/melhores-do-ano-dados" autocapitalize="none" spellcheck="false">
+        <label for="token" class="enunciado espaco-cima">Chave do GitHub (token)</label>
+        <input id="token" type="password" class="campo" placeholder="github_pat_..." autocomplete="off" spellcheck="false">
+      </div>
+      <p id="erro-login" class="erro visivel" role="alert"></p>
       <div class="rodape-form">
         <button type="submit" class="botao" id="btn-entrar">Entrar</button>
         <a href="index.html" class="link-voltar">Voltar ao formulário</a>
@@ -110,6 +117,22 @@
 
     <!-- ===== Configurações ===== -->
     <section id="aba-config" class="aba" hidden>
+      <div class="bloco">
+        <h2>Links para compartilhar</h2>
+        <p class="suave">Mande o <strong>link da votação</strong> no grupo. Ele já vem com a ligação ao GitHub, então quem vota não precisa configurar nada.</p>
+        <label class="enunciado" for="link-votacao">Link da votação</label>
+        <div class="linha-link">
+          <input id="link-votacao" class="campo" readonly>
+          <button class="botao" data-copiar="link-votacao">Copiar</button>
+        </div>
+        <label class="enunciado espaco-cima" for="link-painel">Link do painel (para abrir em outro aparelho)</label>
+        <div class="linha-link">
+          <input id="link-painel" class="campo" readonly>
+          <button class="botao-sec" data-copiar="link-painel">Copiar</button>
+        </div>
+        <p class="suave pequeno">Repositório dos dados: <strong id="cfg-repo"></strong> · <button class="link" id="btn-desconectar">trocar chave / desconectar este aparelho</button></p>
+      </div>
+
       <div class="bloco">
         <h2>Votação</h2>
         <p class="suave">Status atual: <strong id="cfg-status">–</strong></p>

@@ -10,13 +10,18 @@
   document.querySelectorAll('.ano').forEach(e => (e.textContent = CONFIG.ANO));
 
   /* ================= login ================= */
+  $('bloco-conexao').hidden = API.conectado();
   try { login = JSON.parse(sessionStorage.getItem(CHAVE)) || login; } catch (_) {}
-  if (login.usuario && login.senha) entrar(true);
+  if (login.usuario && login.senha && API.conectado()) entrar(true);
 
   $('form-login').addEventListener('submit', e => {
     e.preventDefault();
     login = { usuario: $('usuario').value.trim(), senha: $('senha').value };
     if (!login.usuario || !login.senha) { $('erro-login').textContent = 'Preencha usuário e senha.'; return; }
+    if (!API.conectado()) {
+      try { API.conectar($('token').value, $('repo').value); }
+      catch (err) { $('erro-login').textContent = err.message; return; }
+    }
     entrar(false);
   });
 
@@ -31,10 +36,12 @@
       $('tela-painel').hidden = false;
       render();
       carregarRascunho();
+      preencherLinks();
       clearInterval(timer);
       timer = setInterval(() => { if (abaAtual === 'resultados') atualizar(); }, 30000);
     } catch (err) {
       if (!silencioso) $('erro-login').textContent = err.message;
+      if (/chave|Repositório|permissão/i.test(err.message)) { API.desconectar(); $('bloco-conexao').hidden = false; }
       try { sessionStorage.removeItem(CHAVE); } catch (_) {}
     } finally {
       btn.disabled = false; btn.textContent = 'Entrar';
@@ -257,18 +264,37 @@
     await carregarCodigos();
     const livres = listaCodigos.filter(c => !c.usado);
     if (!livres.length) { alert('Não há códigos livres. Gere os códigos primeiro.'); return; }
-    const link = location.href.replace(/painel\.html.*$/, '');
     $('folha-codigos').replaceChildren(
       el('p', { class: 'cod-instrucao' }, 'Recorte, dobre e deixe cada pessoa sortear o seu papel. Assim ninguém sabe qual código é de quem.'),
       el('div', { class: 'cod-grade' }, livres.map(c =>
         el('div', { class: 'cod-papel' },
           el('div', { class: 'cod-tit' }, dados.titulo),
           el('div', { class: 'cod-cod' }, formatarCodigo(c.codigo)),
-          el('div', { class: 'cod-url' }, link)))));
+          el('div', { class: 'cod-url' }, 'Vote pelo link enviado no grupo')))));
     imprimir('imprimindo-codigos');
   });
 
   /* ================= configurações ================= */
+  function preencherLinks() {
+    const base = location.origin + location.pathname.replace(/[^/]*$/, '');
+    const c = API.codigoConexao();
+    $('link-votacao').value = base + '#c=' + c;
+    $('link-painel').value = base + 'painel.html#c=' + c;
+    $('cfg-repo').textContent = API.repo();
+  }
+  document.querySelectorAll('[data-copiar]').forEach(b => b.addEventListener('click', async () => {
+    const campo = $(b.dataset.copiar);
+    try { await navigator.clipboard.writeText(campo.value); }
+    catch (_) { campo.select(); document.execCommand('copy'); }
+    const t = b.textContent; b.textContent = 'Copiado ✓'; setTimeout(() => (b.textContent = t), 1500);
+  }));
+  $('btn-desconectar').addEventListener('click', () => {
+    if (!confirm('Desconectar este aparelho do GitHub? Os dados NÃO são apagados; você só vai precisar colar a chave de novo.')) return;
+    API.desconectar();
+    try { sessionStorage.removeItem(CHAVE); } catch (_) {}
+    location.reload();
+  });
+
   $('form-senha').addEventListener('submit', async e => {
     e.preventDefault();
     const a = $('nova-senha').value, b = $('nova-senha2').value;

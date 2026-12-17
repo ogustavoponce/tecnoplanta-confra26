@@ -210,6 +210,10 @@ a.botao-sec { text-decoration: none; color: var(--texto); display: inline-flex; 
   .ed-botoes { order: 1; margin-left: auto; }
 }
 
+.linha-link { display: flex; gap: 8px; }
+.linha-link .campo { font-size: 13px; color: var(--suave); }
+.pequeno-topo { font-size: 14px; margin: 0 0 14px; }
+
 /* ---------- Impressão / PDF ---------- */
 @media print {
   @page { size: A4; margin: 16mm; }
